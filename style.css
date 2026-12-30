@@ -76,3 +76,5 @@ button {
 button:hover { filter: brightness(1.08); }
 
 .total { position: static; }
+.total { position: static; }
+body { padding-bottom: 16px; }
