@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UmrohBySelf</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="hero">
+    <h1>UmrohBySelf</h1>
+    <p>Rencanakan umroh mandirimu dengan tenang. Harga masih contoh.</p>
+  </header>
+
+  <details open>
+    <summary>Visa umroh</summary>
+    <label>Jumlah jamaah <input type="number" id="jamaah" value="1" min="1"></label>
+  </details>
+
+  <details>
+    <summary>Hotel</summary>
+    <label>Pilih hotel
+      <select id="hotel">
+        <option value="0">Belum dipilih</option>
+        <option value="300">Hotel A (SAR 300/malam)</option>
+        <option value="500">Hotel B (SAR 500/malam)</option>
+      </select>
+    </label>
+    <label>Jumlah malam <input type="number" id="malam" value="4" min="0"></label>
+    <label>Jumlah kamar <input type="number" id="kamar" value="1" min="1"></label>
+  </details>
+
+  <details>
+    <summary>Kereta cepat Haramain</summary>
+    <label>Tiket per jamaah
+      <select id="kereta">
+        <option value="0">Tidak pakai</option>
+        <option value="150">Sekali jalan (SAR 150)</option>
+        <option value="300">Pulang pergi (SAR 300)</option>
+      </select>
+    </label>
+  </details>
+
+  <details open>
+  <summary>Banding harga hotel</summary>
+  <table>
+    <thead><tr><th>Aplikasi</th><th>Per malam</th><th></th></tr></thead>
+    <tbody id="banding"></tbody>
+  </table>
+</details>
+
+  <div class="total">
+    Estimasi total
+    <strong id="rupiah">Rp0</strong>
+    <span id="sar">SAR 0</span>
+    <button id="pesan">Pesan via WhatsApp</button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
