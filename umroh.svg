@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300">
+  <defs>
+    <linearGradient id="langit" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0b2545"/>
+      <stop offset="1" stop-color="#f4b978"/>
+    </linearGradient>
+  </defs>
+  <rect width="480" height="300" fill="url(#langit)"/>
+  <circle cx="390" cy="55" r="24" fill="#fff3c4"/>
+  <circle cx="400" cy="48" r="22" fill="#1d3557"/>
+  <g fill="#e9dcc3">
+    <path d="M40 230V80l10-28 10 28v150z"/>
+    <path d="M420 230V100l10-28 10 28v130z"/>
+    <path d="M0 230v-45q30-35 60 0 30-35 60 0 30-35 60 0v45z"/>
+    <path d="M300 230v-45q30-35 60 0 30-35 60 0 30-35 60 0v45z"/>
+  </g>
+  <rect y="225" width="480" height="75" fill="#f1ece0"/>
+  <path d="M170 115l90-18 50 20-88 22z" fill="#2b2b2b"/>
+  <path d="M170 115l52 24v110l-52-24z" fill="#151515"/>
+  <path d="M222 139l88-22v108l-88 24z" fill="#050505"/>
+  <path d="M170 140l52 24 88-22v13l-88 22-52-24z" fill="#d9a93a"/>
+  <path d="M250 242v-52l24-6v51z" fill="#c9972f"/>
+</svg>
