@@ -4,58 +4,66 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>UmrohBySelf</title>
-  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Plus+Jakarta+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=7">
 </head>
 <body>
   <header class="hero">
     <h1>UmrohBySelf</h1>
-    <p>Rencanakan umroh mandirimu dengan tenang. Harga masih contoh.</p>
+    <p>Susun sendiri perjalanan ke Tanah Suci, dengan biaya yang jelas.</p>
   </header>
 
-  <details open>
-    <summary>Visa umroh</summary>
+  <p class="kurs" id="kurs">Mengambil kurs terbaru...</p>
+
+  <section>
+    <h2>Jamaah dan penerbangan</h2>
     <label>Jumlah jamaah <input type="number" id="jamaah" value="1" min="1"></label>
-  </details>
+    <label>Tiket pesawat PP per orang (Rp) <input type="number" id="pesawat" value="0" min="0" step="100000"></label>
+  </section>
 
-  <details>
-    <summary>Hotel</summary>
-    <label>Pilih hotel
-      <select id="hotel">
-        <option value="0">Belum dipilih</option>
-        <option value="300">Hotel A (SAR 300/malam)</option>
-        <option value="500">Hotel B (SAR 500/malam)</option>
-      </select>
-    </label>
-    <label>Jumlah malam <input type="number" id="malam" value="4" min="0"></label>
-    <label>Jumlah kamar <input type="number" id="kamar" value="1" min="1"></label>
-  </details>
+  <section>
+    <h2>Hotel Makkah</h2>
+    <label>Hotel <select id="hotelMakkah"></select></label>
+    <div class="dua">
+      <label>Malam <input type="number" id="malamMakkah" value="4" min="0"></label>
+      <label>Kamar <input type="number" id="kamarMakkah" value="1" min="1"></label>
+    </div>
+    <table><tbody id="bandingMakkah"></tbody></table>
+  </section>
 
-  <details>
-    <summary>Kereta cepat Haramain</summary>
-    <label>Tiket per jamaah
+  <section>
+    <h2>Hotel Madinah</h2>
+    <label>Hotel <select id="hotelMadinah"></select></label>
+    <div class="dua">
+      <label>Malam <input type="number" id="malamMadinah" value="3" min="0"></label>
+      <label>Kamar <input type="number" id="kamarMadinah" value="1" min="1"></label>
+    </div>
+    <table><tbody id="bandingMadinah"></tbody></table>
+  </section>
+
+  <section>
+    <h2>Transportasi dan tambahan</h2>
+    <label>Kereta cepat Haramain
       <select id="kereta">
         <option value="0">Tidak pakai</option>
         <option value="150">Sekali jalan (SAR 150)</option>
         <option value="300">Pulang pergi (SAR 300)</option>
       </select>
     </label>
-  </details>
+    <label class="cek"><input type="checkbox" id="muthawif"> Muthawif (SAR 400 per rombongan)</label>
+    <label class="cek"><input type="checkbox" id="ziarah"> Ziarah kota (SAR 100 per orang)</label>
+  </section>
 
-  <details open>
-  <summary>Banding harga hotel</summary>
-  <table>
-    <thead><tr><th>Aplikasi</th><th>Per malam</th><th></th></tr></thead>
-    <tbody id="banding"></tbody>
-  </table>
-</details>
-
-  <div class="total" style="position: static">
-    Estimasi total
+  <div class="total">
+    <h2>Ringkasan biaya</h2>
+    <dl id="rincian"></dl>
     <strong id="rupiah">Rp0</strong>
-    <span id="sar">SAR 0</span>
+    <span id="sar"></span>
     <button id="pesan">Pesan via WhatsApp</button>
   </div>
 
-  <script src="script.js"></script>
+  <footer>Harga hotel, visa, dan layanan masih contoh. Kurs dari <a href="https://www.exchangerate-api.com">ExchangeRate-API</a>.</footer>
+
+  <script src="script.js?v=7"></script>
 </body>
 </html>
