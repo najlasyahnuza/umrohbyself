@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Tim UmrohBySelf</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <section>
+    <h2>Cek harga hotel</h2>
+    <label>Password <input type="password" id="password"></label>
+    <label>Kota <select id="kota"><option>Makkah</option><option>Madinah</option></select></label>
+    <div class="dua">
+      <label>Check-in <input type="date" id="masuk"></label>
+      <label>Check-out <input type="date" id="keluar"></label>
+    </div>
+    <button id="cari">Cari hotel</button>
+    <label>Hotel <select id="hotel"></select></label>
+    <p id="info"></p>
+    <ol id="hasil"></ol>
+  </section>
+  <script>
+    const el = id => document.getElementById(id);
+
+    async function ambil(token) {
+      const q = new URLSearchParams({ kota: el('kota').value, masuk: el('masuk').value, keluar: el('keluar').value });
+      if (token) q.set('token', token);
+      el('info').textContent = 'Memuat...';
+      const r = await fetch('/api/cek?' + q, { headers: { 'x-password': el('password').value } });
+      const data = await r.json();
+      el('info').textContent = r.ok ? '' : data.error;
+      return r.ok ? data : [];
+    }
+
+    el('cari').onclick = async () => {
+      el('hasil').textContent = '';
+      el('hotel').length = 0;
+      el('hotel').add(new Option('Pilih hotel', ''));
+      (await ambil()).forEach(h => el('hotel').add(new Option(h.nama, h.token)));
+    };
+
+    el('hotel').onchange = async () => {
+      el('hasil').textContent = '';
+      if (!el('hotel').value) return;
+      const data = await ambil(el('hotel').value);
+      data.forEach(p => {
+        const baris = document.createElement('li');
+        baris.textContent = `${p.sumber}: SAR ${p.harga} per malam `;
+        if (p.link) {
+          const a = document.createElement('a');
+          a.href = p.link;
+          a.target = '_blank';
+          a.textContent = 'Buka';
+          baris.append(a);
+        }
+        el('hasil').append(baris);
+      });
+    };
+  </script>
+</body>
+</html>
